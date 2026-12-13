@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>學思軒・成語玩很大教學資源網站</title>
-  <meta name="description" content="學思軒・成語玩很大教學資源網站：整合全46回成語週考練習神器（基礎練習版、方城市版）與好學小學堂線上排行榜闖關遊戲（回家自練版、課堂30分鐘版），航向偉大的成語航道！" />
+  <meta name="description" content="學思軒・成語玩很大教學資源網站：整合全46回成語週考練習神器（基礎練習版、方城市版）、成語段考衝刺站（段考真題版）與好學小學堂線上排行榜闖關遊戲（基礎練習、方城市、段考真題之回家自練版與課堂30分鐘版），航向偉大的成語航道！" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
@@ -35,6 +35,12 @@
       --amber-bright: #e67e22;
       --amber-soft: #fff2e2;
       --amber-border: #f7cfa2;
+
+      /* 衝刺緋紅（段考真題系） */
+      --rose: #b81d4e;
+      --rose-deep: #8f143b;
+      --rose-soft: #fdecf2;
+      --rose-border: #f5b8cb;
 
       /* 課堂綠 & 回家青 & 勳章金 */
       --emerald: #177245;
@@ -79,6 +85,11 @@
       --amber-bright: #ea8826;
       --amber-soft: rgba(245, 158, 66, 0.16);
       --amber-border: rgba(245, 158, 66, 0.38);
+
+      --rose: #fb7199;
+      --rose-deep: #fda4bd;
+      --rose-soft: rgba(251, 113, 153, 0.17);
+      --rose-border: rgba(251, 113, 153, 0.40);
 
       --emerald: #4ade80;
       --emerald-soft: rgba(74, 222, 128, 0.15);
@@ -569,6 +580,19 @@
       box-shadow: 0 4px 12px rgba(200, 90, 16, 0.28);
     }
 
+    .chip.chip-rose.active {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(184, 29, 78, 0.28);
+    }
+
+    html[data-theme="dark"] .chip.chip-rose.active {
+      background: #d62d64;
+      border-color: #d62d64;
+      color: #ffffff;
+    }
+
     .filter-count {
       font-size: 0.86rem;
       font-weight: 700;
@@ -741,6 +765,23 @@
       border-top-color: var(--amber);
     }
 
+    .resource-card.theme-exam {
+      border-top: 5px solid var(--rose);
+    }
+
+    .resource-card.theme-exam:hover {
+      border-color: var(--rose-border);
+      border-top-color: var(--rose);
+    }
+
+    .resource-card.card-featured {
+      grid-column: 1 / -1;
+    }
+
+    .resource-card.card-featured .feature-list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
     .resource-card.is-hidden {
       display: none;
     }
@@ -779,6 +820,11 @@
     .tag-city {
       background: var(--amber-soft);
       color: var(--amber);
+    }
+
+    .tag-exam {
+      background: var(--rose-soft);
+      color: var(--rose);
     }
 
     .tag-home {
@@ -890,6 +936,11 @@
     .btn-launch.launch-city {
       background: linear-gradient(135deg, #b84a08 0%, #df7a1a 100%);
       box-shadow: 0 6px 16px rgba(200, 90, 16, 0.25);
+    }
+
+    .btn-launch.launch-exam {
+      background: linear-gradient(135deg, #9d174d 0%, #db275f 100%);
+      box-shadow: 0 6px 16px rgba(184, 29, 78, 0.28);
     }
 
     .btn-launch:hover {
@@ -1100,6 +1151,9 @@
       .guide-grid {
         grid-template-columns: 1fr;
       }
+      .resource-card.card-featured .feature-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 640px) {
@@ -1116,7 +1170,8 @@
         padding: 22px 18px;
         border-radius: 22px;
       }
-      .feature-list {
+      .feature-list,
+      .resource-card.card-featured .feature-list {
         grid-template-columns: 1fr;
       }
       .card-body {
@@ -1145,7 +1200,7 @@
         </div>
       </a>
       <nav class="nav-actions" aria-label="頁面快速導覽">
-        <a class="nav-link" href="#sec-tools">練習神器</a>
+        <a class="nav-link" href="#sec-tools">練習＆衝刺</a>
         <a class="nav-link" href="#sec-arcade">好學小學堂</a>
         <a class="nav-link" href="#sec-guide">學習航道</a>
         <button type="button" class="theme-btn" id="themeToggle" aria-label="切換深淺色主題">
@@ -1166,11 +1221,11 @@
           <p class="hero-subtitle">教學資源網站｜航向偉大的成語航道</p>
           <blockquote class="hero-quote">
             <strong>「你不一定要很厲害才能開始，你要開始才能很厲害！」</strong><br />
-            完整收錄「成語週考基礎練習」與「新無敵成語方城市」全 46 回題庫，從日常刷題、自動錯題本到課堂即時排行榜 PK，一站啟航！
+            完整收錄「成語週考基礎練習」、「新無敵成語方城市」與「段考真題」全 46 回題庫，從日常刷題、段考模擬衝刺到課堂即時排行榜 PK，一站啟航！
           </blockquote>
           <div class="hero-metrics">
-            <span class="metric-pill">📚 <b>2</b> 大教材體系</span>
-            <span class="metric-pill">🧭 <b>6</b> 款互動網頁</span>
+            <span class="metric-pill">📚 <b>3</b> 大題庫體系</span>
+            <span class="metric-pill">🧭 <b>9</b> 款互動網頁</span>
             <span class="metric-pill">📖 全 <b>46</b> 回收錄</span>
             <span class="metric-pill">🏆 線上排行榜 PK</span>
           </div>
@@ -1202,27 +1257,28 @@
     <section class="filter-panel" id="resources" aria-label="教學資源篩選">
       <div class="filter-group" role="group" aria-label="依類型篩選">
         <span class="filter-label">工具類型：</span>
-        <button type="button" class="chip active" data-type="all">全部資源（6）</button>
-        <button type="button" class="chip" data-type="tool">📖 練習神器（2）</button>
-        <button type="button" class="chip" data-type="arcade">🎮 好學小學堂（4）</button>
+        <button type="button" class="chip active" data-type="all">全部資源（9）</button>
+        <button type="button" class="chip" data-type="tool">📖 練習神器＆衝刺站（3）</button>
+        <button type="button" class="chip" data-type="arcade">🎮 好學小學堂（6）</button>
       </div>
       <div class="filter-group" role="group" aria-label="依教材系列篩選">
-        <span class="filter-label">教材範圍：</span>
-        <button type="button" class="chip active" data-series="all">雙軌全看</button>
+        <span class="filter-label">題庫範圍：</span>
+        <button type="button" class="chip active" data-series="all">三軌全看</button>
         <button type="button" class="chip" data-series="basic">📘 基礎練習</button>
         <button type="button" class="chip chip-amber" data-series="city">📙 成語方城市</button>
+        <button type="button" class="chip chip-rose" data-series="exam">🎯 段考真題</button>
       </div>
-      <div class="filter-count" id="visibleCount">目前顯示 6 / 6 個教學網頁</div>
+      <div class="filter-count" id="visibleCount">目前顯示 9 / 9 個教學網頁</div>
     </section>
 
-    <!-- 區塊一：成語週考練習神器（2款） -->
+    <!-- 區塊一：成語週考練習神器與段考衝刺站（3款） -->
     <section class="section-block" id="sec-tools" data-section="tool">
       <div class="section-head">
         <div class="section-title-wrap">
           <div class="section-icon icon-tool" aria-hidden="true">📖</div>
           <div>
-            <h2>考前打底｜成語週考練習神器（優化版）</h2>
-            <p>專為穩紮穩打設計：自由選回、⚡ 跨回混合複習、自動收錄錯題本，支援進度自動儲存與備份還原。</p>
+            <h2>考前打底＆衝刺｜成語練習神器・段考衝刺站</h2>
+            <p>平時用「練習神器」穩紮穩打、累積錯題本，考前直衝「段考衝刺站」刷歷屆真題模擬卷與陷阱選擇題！</p>
           </div>
         </div>
       </div>
@@ -1280,6 +1336,35 @@
             <div class="card-actions">
               <a class="btn-same-tab" href="idiom-practice-city.html" data-record="成語週考練習神器（方城市版）優化版" data-card-id="tool-city">本頁開</a>
               <a class="btn-launch launch-city" href="idiom-practice-city.html" target="_blank" rel="noopener" data-record="成語週考練習神器（方城市版）優化版" data-card-id="tool-city">開啟方城市神器 →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. 成語段考衝刺站(段考真題版)排行榜版 -->
+        <article class="resource-card theme-exam card-featured" data-type="tool" data-series="exam" data-id="tool-exam-sprint">
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag tag-exam">🎯 段考真題</span>
+              <span class="tag tag-meta">全 46 回 · 12 段考範圍</span>
+              <span class="tag tag-meta">🏆 附線上排行榜</span>
+              <span class="tag tag-recent">✓ 上次使用</span>
+            </div>
+            <h3 class="card-title">成語段考衝刺站（段考真題版）排行榜版</h3>
+            <p class="card-desc">
+              專為考前實戰打造的段考真題衝刺平台！完整收錄 46 回歷屆週考／段考真題（每回 24 題），依 12 個段考範圍視覺化呈現「46 回精熟地圖」，並提供「模擬卷測驗」、「陷阱選擇題特訓（讀音、用字、關係、褒貶）」與「錯題回爐」，答完即看詳解並挑戰排行榜！
+            </p>
+            <ul class="feature-list">
+              <li>🗺️ 46 回精熟地圖掌握弱點</li>
+              <li>📝 任選回數 24 題實戰模擬卷</li>
+              <li>⚡ 陷阱選擇題連對極限特訓</li>
+              <li>🔥 錯題回爐 ＋ 線上排行榜</li>
+            </ul>
+          </div>
+          <div class="card-foot">
+            <span class="file-note">考前衝刺首選・每題附完整解析</span>
+            <div class="card-actions">
+              <a class="btn-same-tab" href="exam-sprint-rank.html" data-record="成語段考衝刺站（段考真題版）排行榜版" data-card-id="tool-exam-sprint">本頁開</a>
+              <a class="btn-launch launch-exam" href="exam-sprint-rank.html" target="_blank" rel="noopener" data-record="成語段考衝刺站（段考真題版）排行榜版" data-card-id="tool-exam-sprint">進入段考衝刺站 →</a>
             </div>
           </div>
         </article>
@@ -1422,6 +1507,62 @@
             </div>
           </div>
         </article>
+
+        <!-- 7. 好學小學堂-段考真題版(回家自練線上排行榜版) -->
+        <article class="resource-card theme-exam" data-type="arcade" data-series="exam" data-id="arcade-exam-home">
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag tag-exam">🎯 段考真題 46 回</span>
+              <span class="tag tag-home">🏠 回家自練版</span>
+              <span class="tag tag-recent">✓ 上次使用</span>
+            </div>
+            <h3 class="card-title">好學小學堂・段考真題版（回家自練線上排行榜版）</h3>
+            <p class="card-desc">
+              精選段考真題全 46 回打造的好學小學堂闖關模式！從幼稚園一路迎戰到大學畢業，在充裕的回家自練節奏中熟練易錯真題，挑戰線上排行榜高分。
+            </p>
+            <ul class="feature-list">
+              <li>🎯 段考真題五大學制闖關</li>
+              <li>⏳ 回家標準充裕作答時間</li>
+              <li>🔊 教室角色全語音互動</li>
+              <li>🏆 段考真題線上排行榜</li>
+            </ul>
+          </div>
+          <div class="card-foot">
+            <span class="file-note">建議開啟音效體驗最佳</span>
+            <div class="card-actions">
+              <a class="btn-same-tab" href="arcade-exam-home.html" data-record="好學小學堂・段考真題版（回家自練版）" data-card-id="arcade-exam-home">本頁開</a>
+              <a class="btn-launch launch-exam" href="arcade-exam-home.html" target="_blank" rel="noopener" data-record="好學小學堂・段考真題版（回家自練版）" data-card-id="arcade-exam-home">進入回家自練 →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. 好學小學堂-段考真題版(課堂30分鐘線上排行榜版) -->
+        <article class="resource-card theme-exam" data-type="arcade" data-series="exam" data-id="arcade-exam-class">
+          <div class="card-body">
+            <div class="card-tags">
+              <span class="tag tag-exam">🎯 段考真題 46 回</span>
+              <span class="tag tag-class">⏱️ 課堂 30 分鐘版</span>
+              <span class="tag tag-recent">✓ 上次使用</span>
+            </div>
+            <h3 class="card-title">好學小學堂・段考真題版（課堂 30 分鐘線上排行榜版）</h3>
+            <p class="card-desc">
+              段考前課堂熱血總複習利器！以快節奏限時作答直球對決段考真題，30 分鐘內完成全班同步闖關 PK，並於獨立「課堂版」線上排行榜即時見分曉。
+            </p>
+            <ul class="feature-list">
+              <li>⚡ 30 分鐘快節奏真題對決</li>
+              <li>⏱️ 限時反應鍛鍊考場直覺</li>
+              <li>🏫 考前班級複習競賽首選</li>
+              <li>🥇 獨立「課堂版」排行榜</li>
+            </ul>
+          </div>
+          <div class="card-foot">
+            <span class="file-note">課堂投影・平板同步競賽適用</span>
+            <div class="card-actions">
+              <a class="btn-same-tab" href="arcade-exam-class.html" data-record="好學小學堂・段考真題版（課堂30分鐘版）" data-card-id="arcade-exam-class">本頁開</a>
+              <a class="btn-launch launch-exam" href="arcade-exam-class.html" target="_blank" rel="noopener" data-record="好學小學堂・段考真題版（課堂30分鐘版）" data-card-id="arcade-exam-class">啟動課堂競賽 →</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1450,8 +1591,8 @@
         </div>
         <div class="guide-card">
           <span class="step-num">STEP 3 · 滿載凱旋</span>
-          <h3>回家刷榜 ＋ 考前跨回總複習</h3>
-          <p>課後使用「回家自練版」多題深練鞏固記憶；段考前再回到練習神器點開「⚡ 跨回複習」與錯題本，一次清除所有盲點！</p>
+          <h3>段考衝刺站 ＋ 回家刷榜總驗收</h3>
+          <p>段考前開啟「成語段考衝刺站」檢視 46 回精熟地圖、寫 24 題模擬卷並特訓陷阱選擇題，再搭配「好學小學堂回家自練版」穩拿高分！</p>
         </div>
       </div>
     </section>
@@ -1461,7 +1602,7 @@
       <div class="footer-top">
         <div>
           <div class="footer-brand">學思軒・成語玩很大教學資源網站</div>
-          <div>收錄全部 6 款互動網頁（成語週考練習神器 2 款、好學小學堂線上排行榜版 4 款）｜航向偉大的成語航道</div>
+          <div>收錄全部 9 款互動網頁（練習神器＆段考衝刺站 3 款、好學小學堂線上排行榜版 6 款）｜航向偉大的成語航道</div>
         </div>
         <a href="#top" class="back-top">↑ 回到頂端</a>
       </div>

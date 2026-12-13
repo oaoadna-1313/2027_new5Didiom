@@ -303,7 +303,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;line-height:1.9;margi
 .cx-range select{flex:1;min-width:128px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;
   background:var(--surface);color:var(--ink);font:inherit;font-weight:900;font-size:16px;min-height:48px}
 .cx-range .to{font-weight:900;color:var(--muted)}
-.cx-presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cx-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.cx-presets .chip{padding:7px 10px;font-size:13px;text-align:center}
+.cx-presets .cx-preset-all{grid-column:1 / -1}
 .cx-opts{display:flex;flex-wrap:wrap;gap:8px}
 .cx-opts .chip{padding:9px 20px;font-size:15px;min-height:44px}
 .cx-pool{background:var(--surface2);border:1px solid var(--line);border-radius:14px;
@@ -405,7 +407,7 @@ button.wb-item:hover{border-color:var(--accent)}
   .cx-round-row{grid-template-columns:88px 1fr 80px;gap:8px;padding:9px 11px}
   .cx-round-row .r-name{font-size:14px}
   .cx-opts .chip{padding:9px 15px;flex:1}
-  .cx-presets .chip{flex:1 1 30%;white-space:nowrap;padding:6px 8px;font-size:13px}
+  .cx-presets{grid-template-columns:repeat(2,1fr)}.cx-presets .chip{padding:7px 6px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
@@ -465,11 +467,18 @@ button.wb-item:hover{border-color:var(--accent)}
       <p class="rp-dir-note">點任一回即可開始練習；綠色進度條代表該回已學會比例，紅底數字代表待加強錯題數。想考前混合抽題，點上方「⚡ 跨回複習」。</p>
       <div class="rp-filters" id="dir-filters" role="group" aria-label="目錄範圍篩選">
         <button type="button" class="chip" data-filter="all" aria-pressed="true">全部 46 回</button>
-        <button type="button" class="chip" data-filter="1-10" aria-pressed="false">1–10 回</button>
-        <button type="button" class="chip" data-filter="11-20" aria-pressed="false">11–20 回</button>
-        <button type="button" class="chip" data-filter="21-30" aria-pressed="false">21–30 回</button>
-        <button type="button" class="chip" data-filter="31-40" aria-pressed="false">31–40 回</button>
-        <button type="button" class="chip" data-filter="41-46" aria-pressed="false">41–46 回</button>
+        <button type="button" class="chip" data-filter="1-4" aria-pressed="false">📗七上段一第01~04回</button>
+        <button type="button" class="chip" data-filter="5-8" aria-pressed="false">📗七上段二第05~08回</button>
+        <button type="button" class="chip" data-filter="9-12" aria-pressed="false">📗七上段三第09~12回</button>
+        <button type="button" class="chip" data-filter="13-16" aria-pressed="false">📘七下段一第13~16回</button>
+        <button type="button" class="chip" data-filter="17-20" aria-pressed="false">📘七下段二第17~20回</button>
+        <button type="button" class="chip" data-filter="21-24" aria-pressed="false">📘七下段三第21~24回</button>
+        <button type="button" class="chip" data-filter="25-28" aria-pressed="false">📙八上段一第25~28回</button>
+        <button type="button" class="chip" data-filter="29-32" aria-pressed="false">📙八上段二第29~32回</button>
+        <button type="button" class="chip" data-filter="33-36" aria-pressed="false">📙八上段三第33~36回</button>
+        <button type="button" class="chip" data-filter="37-40" aria-pressed="false">📕八下段一第37~40回</button>
+        <button type="button" class="chip" data-filter="41-43" aria-pressed="false">📕八下段二第41~43回</button>
+        <button type="button" class="chip" data-filter="44-46" aria-pressed="false">📕八下段三第44~46回</button>
         <button type="button" class="chip" data-filter="wrong" aria-pressed="false">有錯題</button>
       </div>
       <div class="round-grid" id="round-grid"></div>
@@ -600,12 +609,19 @@ button.wb-item:hover{border-color:var(--accent)}
           <select id="cross-to" aria-label="結束回"></select>
         </div>
         <div class="cx-presets" id="cross-presets" role="group" aria-label="快速選擇範圍">
-          <button type="button" class="chip" data-from="1" data-to="10">第 1–10 回</button>
-          <button type="button" class="chip" data-from="11" data-to="20">第 11–20 回</button>
-          <button type="button" class="chip" data-from="21" data-to="30">第 21–30 回</button>
-          <button type="button" class="chip" data-from="31" data-to="40">第 31–40 回</button>
-          <button type="button" class="chip" data-from="41" data-to="46">第 41–46 回</button>
-          <button type="button" class="chip" data-from="1" data-to="46">全部 46 回</button>
+          <button type="button" class="chip" data-from="1" data-to="4">📗七上段一第01~04回</button>
+          <button type="button" class="chip" data-from="5" data-to="8">📗七上段二第05~08回</button>
+          <button type="button" class="chip" data-from="9" data-to="12">📗七上段三第09~12回</button>
+          <button type="button" class="chip" data-from="13" data-to="16">📘七下段一第13~16回</button>
+          <button type="button" class="chip" data-from="17" data-to="20">📘七下段二第17~20回</button>
+          <button type="button" class="chip" data-from="21" data-to="24">📘七下段三第21~24回</button>
+          <button type="button" class="chip" data-from="25" data-to="28">📙八上段一第25~28回</button>
+          <button type="button" class="chip" data-from="29" data-to="32">📙八上段二第29~32回</button>
+          <button type="button" class="chip" data-from="33" data-to="36">📙八上段三第33~36回</button>
+          <button type="button" class="chip" data-from="37" data-to="40">📕八下段一第37~40回</button>
+          <button type="button" class="chip" data-from="41" data-to="43">📕八下段二第41~43回</button>
+          <button type="button" class="chip" data-from="44" data-to="46">📕八下段三第44~46回</button>
+          <button type="button" class="chip cx-preset-all" data-from="1" data-to="46">📚全部 46 回</button>
         </div>
       </div>
 
@@ -1840,6 +1856,20 @@ document.addEventListener("keydown", function(e){
 });
 
 /* ---------- 46-round collapsible directory + cross-round button ---------- */
+var EXAM_RANGES = [
+  { from: 1,  to: 4,  label: "📗七上段一第01~04回" },
+  { from: 5,  to: 8,  label: "📗七上段二第05~08回" },
+  { from: 9,  to: 12, label: "📗七上段三第09~12回" },
+  { from: 13, to: 16, label: "📘七下段一第13~16回" },
+  { from: 17, to: 20, label: "📘七下段二第17~20回" },
+  { from: 21, to: 24, label: "📘七下段三第21~24回" },
+  { from: 25, to: 28, label: "📙八上段一第25~28回" },
+  { from: 29, to: 32, label: "📙八上段二第29~32回" },
+  { from: 33, to: 36, label: "📙八上段三第33~36回" },
+  { from: 37, to: 40, label: "📕八下段一第37~40回" },
+  { from: 41, to: 43, label: "📕八下段二第41~43回" },
+  { from: 44, to: 46, label: "📕八下段三第44~46回" }
+];
 function buildRoundSelect(){
   var sel = $("round-select");
   sel.innerHTML = "";
@@ -1849,13 +1879,19 @@ function buildRoundSelect(){
   ph.disabled = true;
   if(!currentRound) ph.selected = true;
   sel.appendChild(ph);
-  for(var n = 1; n <= TOTAL_ROUNDS; n++){
-    var r = ROUNDS[n], rs = roundStats(n);
-    var o = document.createElement("option");
-    o.value = String(n);
-    o.textContent = "第 " + n + " 回（" + r.pages + " · " + rs.mastered + "/" + rs.total + " 熟）";
-    sel.appendChild(o);
-  }
+  EXAM_RANGES.forEach(function(rg){
+    var og = document.createElement("optgroup");
+    og.label = rg.label;
+    for(var n = rg.from; n <= rg.to; n++){
+      if(!ROUNDS[n]) continue;
+      var r = ROUNDS[n], rs = roundStats(n);
+      var o = document.createElement("option");
+      o.value = String(n);
+      o.textContent = "第 " + n + " 回（" + r.pages + " · " + rs.mastered + "/" + rs.total + " 熟）";
+      og.appendChild(o);
+    }
+    sel.appendChild(og);
+  });
   sel.value = currentRound ? String(currentRound) : "";
 }
 function syncRoundSelectOption(n){
@@ -2035,6 +2071,9 @@ function cxPlanned(poolLen){ return cx.count === 0 ? poolLen : Math.min(cx.count
 function cxRangeLabel(from, to){
   if(from === 1 && to === TOTAL_ROUNDS) return "全部 46 回";
   if(from === to) return "第 " + from + " 回";
+  for(var i = 0; i < EXAM_RANGES.length; i++){
+    if(EXAM_RANGES[i].from === from && EXAM_RANGES[i].to === to) return EXAM_RANGES[i].label;
+  }
   return "第 " + from + "–" + to + " 回";
 }
 function syncCrossSetup(){
@@ -2242,11 +2281,17 @@ function showCrossSummary(){
 function initCross(){
   ["cross-from", "cross-to"].forEach(function(id){
     var sel = $(id);
-    for(var n = 1; n <= TOTAL_ROUNDS; n++){
-      var o = document.createElement("option");
-      o.value = String(n); o.textContent = "第 " + n + " 回";
-      sel.appendChild(o);
-    }
+    EXAM_RANGES.forEach(function(rg){
+      var og = document.createElement("optgroup");
+      og.label = rg.label;
+      for(var n = rg.from; n <= rg.to; n++){
+        if(!ROUNDS[n]) continue;
+        var o = document.createElement("option");
+        o.value = String(n); o.textContent = "第 " + n + " 回";
+        og.appendChild(o);
+      }
+      sel.appendChild(og);
+    });
     sel.addEventListener("change", function(){
       cx.from = +$("cross-from").value; cx.to = +$("cross-to").value;
       if(cx.from > cx.to){
